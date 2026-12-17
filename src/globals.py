@@ -23,6 +23,7 @@ previous_frame: int = None
 event_anns: Dict[int, Dict[int, Dict[str, sly.Annotation]]] = defaultdict(lambda: defaultdict(dict))
 
 project_metas = {}
+project_types = {}
 
 
 def get_project_meta(api: sly.Api, project_id: int) -> sly.ProjectMeta:
@@ -37,3 +38,9 @@ def get_project_meta(api: sly.Api, project_id: int) -> sly.ProjectMeta:
     else:
         project_meta = project_metas[project_id]
     return project_meta
+
+
+def get_project_type(api: sly.Api, project_id: int) -> str:
+    if project_id not in project_types:
+        project_types[project_id] = api.project.get_info_by_id(project_id).type
+    return project_types[project_id]

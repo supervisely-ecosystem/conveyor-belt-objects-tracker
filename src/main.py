@@ -490,8 +490,11 @@ def rectangle_changed(api: sly.Api, event: sly.Event.Tools.Rectangle.FigureChang
     if not button_track.is_disabled():
         return
 
-    if getattr(event, "frame", None) is not None:
-        # process_video_rectangle_changed(api, event)
+    if g.get_project_type(api, event.project_id) != str(sly.ProjectType.IMAGES):
+        # FigureChanged has no video id, frame or object id, so box edits are tracked in images only
+        sly.logger.debug(
+            "Tracking on box edits is images-only. Skipping figure ID=%s", event.figure_id
+        )
         return
 
     t = datetime.now().timestamp()
